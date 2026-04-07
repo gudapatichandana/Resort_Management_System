@@ -168,7 +168,7 @@
             function placeOrder(event) {
                 event.preventDefault();
                 var room = parseInt(document.getElementById("room").value);
-                if (room === null) {
+                if (!room) {
                     alert("Enter room number.");
                     return;
                 }
@@ -176,7 +176,29 @@
                     alert("Order is empty.");
                     return;
                 }
-                window.location.href = 'Thank You.html';
+
+                const orderData = {
+                    items: bill,
+                    total_price: bill.reduce((sum, dish) => sum + dish.unitTotal, 0),
+                    room_number: room
+                };
+
+                fetch('/api/orders', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify(orderData),
+                })
+                .then(response => response.json())
+                .then(data => {
+                    console.log('Success:', data);
+                    window.location.href = 'Thank You.html';
+                })
+                .catch((error) => {
+                    console.error('Error:', error);
+                    alert("Error placing order. Please try again.");
+                });
             }
         </script>
     </body>

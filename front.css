@@ -29,34 +29,42 @@ body {
 .header-text h2 {
   margin-bottom: 70px;
   font-family: 'Trebuchet MS', 'Lucida Sans Unicode', 'Lucida Grande', 'Lucida Sans', Arial, sans-serif;
-  color: #2976c2;
-  font-size: 30px;
-  
+  color: #f0e6c8;
+  font-size: 32px;
+  font-style: italic;
+  letter-spacing: 2px;
+  text-shadow: 0 2px 8px rgba(0,0,0,0.8);
 }
 .header-text .btn {
   font-family: 'Trebuchet MS', 'Lucida Sans Unicode', 'Lucida Grande', 'Lucida Sans', Arial, sans-serif;
   text-decoration: none;
-  background-color: #1c1c1c;
+  background-color: rgba(0, 0, 0, 0.65);
+  color: #f0d080;
   text-transform: uppercase;
-
-  padding: 20px 30px;
+  letter-spacing: 3px;
+  font-weight: bold;
+  padding: 18px 36px;
   text-align: center;
-  box-shadow: 0px 0px 1px 1px #56c9e9;
+  border: 2px solid #f0d080;
+  border-radius: 4px;
   margin-bottom: 40px;
+  transition: all 0.3s ease;
 }
 
-
 .btn:hover {
-  background-color: #25c0d8;
-  color: #000;
+  background-color: #f0d080;
+  color: #1c1c1c;
   font-weight: 700;
+  box-shadow: 0 4px 20px rgba(240, 208, 128, 0.5);
 }
 h1 {
   font-family: 'Trebuchet MS', 'Lucida Sans Unicode', 'Lucida Grande', 'Lucida Sans', Arial, sans-serif;
-  color: rgb(3, 3, 73);
+  color: #ffffff;
   font-weight: 700;
-  font-size: 35px;
+  font-size: 48px;
   margin: 0;
+  text-shadow: 0 2px 12px rgba(0,0,0,0.9);
+  letter-spacing: 1px;
 }
 h2 {
   font-family: 'Trebuchet MS', 'Lucida Sans Unicode', 'Lucida Grande', 'Lucida Sans', Arial, sans-serif;
@@ -121,3 +129,31 @@ h3 {
 #r4 {
     flex-direction: row-reverse;
 }
+
+/* Bottom booking banner button */
+.header1 h1 {
+    text-shadow: 0 2px 12px rgba(0,0,0,0.9);
+    color: #ffffff;
+}
+
+a.btn1 {
+    font-family: 'Trebuchet MS', 'Lucida Sans Unicode', 'Lucida Grande', 'Lucida Sans', Arial, sans-serif;
+    text-decoration: none;
+    background-color: rgba(0, 0, 0, 0.65);
+    color: #f0d080;
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    font-weight: bold;
+    padding: 18px 48px;
+    border: 2px solid #f0d080;
+    border-radius: 4px;
+    display: inline-block;
+    margin-top: 20px;
+    transition: all 0.3s ease;
+}
+
+a.btn1:hover {
+    background-color: #f0d080;
+    color: #1c1c1c;
+    box-shadow: 0 4px 20px rgba(240, 208, 128, 0.5);
+}

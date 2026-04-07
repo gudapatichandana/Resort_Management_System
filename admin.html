@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ember Estate - Admin Dashboard</title>
+    <style>
+        body {
+            font-family: 'Trebuchet MS', sans-serif;
+            background-color: #f4f7f6;
+            margin: 0;
+            padding: 20px;
+        }
+        h1 {
+            color: #2d2f21;
+            text-align: center;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        section {
+            background: white;
+            padding: 20px;
+            margin-bottom: 30px;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+        h2 {
+            border-bottom: 2px solid #579da9;
+            padding-bottom: 10px;
+            color: #579da9;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 10px;
+        }
+        th, td {
+            text-align: left;
+            padding: 12px;
+            border-bottom: 1px solid #ddd;
+        }
+        th {
+            background-color: #579da9;
+            color: white;
+        }
+        tr:hover {
+            background-color: #f1f1f1;
+        }
+        .badge {
+            padding: 5px 10px;
+            border-radius: 4px;
+            font-size: 0.8em;
+            font-weight: bold;
+        }
+        .badge-order { background-color: #e3f2fd; color: #1976d2; }
+        .badge-booking { background-color: #e8f5e9; color: #2e7d32; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>꧁༺ Ember Estate Admin Dashboard ༻꧂</h1>
+        
+        <section id="bookings-section">
+            <h2>Recent Room Bookings</h2>
+            <table id="bookings-table">
+                <thead>
+                    <tr>
+                        <th>Guest Name</th>
+                        <th>Email / Phone</th>
+                        <th>Check-in</th>
+                        <th>Check-out</th>
+                        <th>Suite Type</th>
+                        <th>Rooms</th>
+                        <th>Time</th>
+                    </tr>
+                </thead>
+                <tbody id="bookings-body">
+                    <!-- Data will be injected here -->
+                </tbody>
+            </table>
+        </section>
+
+        <section id="orders-section">
+            <h2>Recent Restaurant Orders</h2>
+            <table id="orders-table">
+                <thead>
+                    <tr>
+                        <th>Room</th>
+                        <th>Items Ordered</th>
+                        <th>Total Price</th>
+                        <th>Time</th>
+                    </tr>
+                </thead>
+                <tbody id="orders-body">
+                    <!-- Data will be injected here -->
+                </tbody>
+            </table>
+        </section>
+    </div>
+
+    <script>
+        function loadData() {
+            // Load Bookings
+            fetch('/api/bookings')
+                .then(res => res.json())
+                .then(data => {
+                    const body = document.getElementById('bookings-body');
+                    body.innerHTML = '';
+                    data.forEach(b => {
+                        const row = `<tr>
+                            <td>${b.first_name} ${b.last_name}</td>
+                            <td>${b.email}<br>${b.phone}</td>
+                            <td>${b.checkin_date}</td>
+                            <td>${b.checkout_date}</td>
+                            <td><span class="badge badge-booking">${b.suite_type}</span></td>
+                            <td>${b.num_rooms}</td>
+                            <td>${new Date(b.timestamp).toLocaleString()}</td>
+                        </tr>`;
+                        body.innerHTML += row;
+                    });
+                });
+
+            // Load Orders
+            fetch('/api/orders')
+                .then(res => res.json())
+                .then(data => {
+                    const body = document.getElementById('orders-body');
+                    body.innerHTML = '';
+                    data.forEach(o => {
+                        const itemsList = o.items.map(i => `${i.name} (x${i.quantity})`).join(', ');
+                        const row = `<tr>
+                            <td><strong>Room ${o.room_number}</strong></td>
+                            <td>${itemsList}</td>
+                            <td>Rs. ${o.total_price}</td>
+                            <td>${new Date(o.timestamp).toLocaleString()}</td>
+                        </tr>`;
+                        body.innerHTML += row;
+                    });
+                });
+        }
+
+        // Load data initially and every 10 seconds for "real-time" feel
+        loadData();
+        setInterval(loadData, 10000);
+    </script>
+</body>
+</html>

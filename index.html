@@ -193,9 +193,13 @@ function reveal() {
     // To check the scroll position on page load
     reveal();
 function message(){
+  var msg = document.querySelector('textarea').value.trim();
+  if (!msg || msg === '') {
+    window.alert("Please write a message before submitting!");
+    return;
+  }
   document.getElementById("textmain").innerHTML="Info submitted!";
-window.alert("We will contact you soon !")
- 
+  window.alert("We will contact you soon !");
 }
   </script>
   
@@ -240,8 +244,8 @@ window.alert("We will contact you soon !")
         <label class="glow"> SEND US A QUICK MESSAGE </label>
         <br>
 
-        <textarea  rows="10" cols="50"> Please include necessary contact details </textarea>
-        <button  class="button" type="submit" onclick="message()"> SUBMIT </button></div>
+        <textarea rows="10" cols="50" placeholder="Please include necessary contact details"></textarea>
+        <button class="button" type="submit" onclick="message()"> SUBMIT </button></div>
       </from>
     </div>
     </div>

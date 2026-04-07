@@ -5,6 +5,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Adventure Park - [Hotel Name]</title>
     <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;600&family=Jost:wght@400;500;600;700&display=swap" rel="stylesheet">
 </head>
 <body>
     <header>
@@ -105,16 +107,17 @@
     </section>
     <section id="bookingForm">
         <h2>Plan Your Visit</h2>
+        <p class="subtitle">Reserve your adventure — we'll take care of the rest</p>
         <form onsubmit="return validateForm()">
-            <label for="name">Name:</label>
-            <input type="text" id="name" name="name">
-            
-            <label for="email">Email:</label>
-            <input type="email" id="email" name="email">
-            
-            <label for="activity">Select Activity:</label>
+            <label for="name">Name</label>
+            <input type="text" id="name" name="name" placeholder="Your full name">
+
+            <label for="email">Email</label>
+            <input type="email" id="email" name="email" placeholder="you@example.com">
+
+            <label for="activity">Select Activity</label>
             <select id="activity" name="activity">
-                <option value="">--Select an Activity--</option>
+                <option value="">-- Select an Activity --</option>
                 <option value="zip-lining">Zip Lining</option>
                 <option value="rock-climbing">Rock Climbing</option>
                 <option value="Bungee Jumping">Bungee Jumping</option>
@@ -122,10 +125,10 @@
                 <option value="Sky Diving">Sky Diving</option>
                 <option value="Horseback Riding">Horseback Riding</option>
             </select>
-            
-            <label for="date">Preferred Date:</label>
+
+            <label for="date">Preferred Date</label>
             <input type="date" id="date" name="date">
-            
+
             <input type="submit" value="Book Now">
         </form>
         <p>For more information, contact us at <a href="mailto:info@EmberEstate.com">info@EmberEstate.com</a> or call us at (123) 456-7890.</p>
