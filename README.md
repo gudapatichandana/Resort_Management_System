@@ -10,8 +10,7 @@
 
 The application is currently served locally. You can experience the full guest and staff workflow by navigating to the home page.
 
-![Verification Recording](file:///Users/harini/.gemini/antigravity/brain/617e099e-7df3-466e-9fdf-060d982e9284/resort_management_system_verification_1775570260746.webp)
-
+https://resort-management-system-neon.vercel.app/
 ---
 
 ## ✨ Core Modules & Features
